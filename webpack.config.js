@@ -8,6 +8,7 @@ module.exports = {
     mode: 'production',
     devServer: {
         port: 8000,
+        historyApiFallback: true,
     },
     entry: './bootstrap.js',
     output: {

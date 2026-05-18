@@ -44,7 +44,23 @@ fn switch(selected_route: &Route) -> Html {
     match selected_route {
         Route::Login => html! {<Login />},
         Route::Chat => html! {<Chat/>},
-        Route::NotFound => html! {<h1>{"404 baby"}</h1>},
+        Route::NotFound => html! {
+            <div class="nebula-bg flex w-screen h-screen items-center justify-center" style="z-index:1;">
+                <div class="fade-in glass rounded-3xl p-10 flex flex-col items-center max-w-md w-full mx-4 text-center">
+                    <div class="text-6xl mb-4" style="font-family:'Outfit',sans-serif;">{"🌑"}</div>
+                    <h1 class="text-3xl font-bold shimmer-text mb-3" style="font-family:'Outfit',sans-serif;">{"Lost in Space"}</h1>
+                    <p class="text-sm mb-6" style="color:#94a3b8; font-family:'Outfit',sans-serif;">
+                        {"The coordinates you entered don't match any known nebula. Error 404."}
+                    </p>
+                    <Link<Route> to={Route::Login}>
+                        <button class="btn-glow rounded-xl px-6 py-3 text-white font-semibold"
+                            style="background: linear-gradient(135deg, #8b5cf6, #6366f1); font-family:'Outfit',sans-serif;">
+                            {"Return to Base 🏠"}
+                        </button>
+                    </Link<Route>>
+                </div>
+            </div>
+        },
     }
 }
 
