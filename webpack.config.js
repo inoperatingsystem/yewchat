@@ -28,4 +28,7 @@ module.exports = {
     experiments: {
         asyncWebAssembly: true,
     },
+    performance: {
+        hints: false,
+    },
 };
